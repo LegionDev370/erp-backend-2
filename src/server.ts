@@ -4,8 +4,10 @@ import { Routes } from "./routes/index.ts";
 import cors from "cors";
 import type { IERROR } from "./types/error.type.ts";
 import { seedSuperAdmin } from "./seeds/employee.seeds.ts";
+import cookieParser from "cookie-parser";
 const app = express();
 const PORT = process.env.PORT ? Number(process.env.PORT) : 3000;
+app.use(cookieParser());
 app.use(
   cors({
     origin: "http://localhost:5432",
