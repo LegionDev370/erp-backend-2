@@ -4,7 +4,9 @@ import { db } from "../prisma/db.ts";
 import { generateUsername } from "../utils/generate.username.ts";
 import { generatePassword } from "../utils/generate.password.ts";
 import { generateTokens } from "../utils/generate.token.ts";
+import { EskizService } from "./eskiz.service.ts";
 export class AuthEmployeesService {
+  private eskizService = new EskizService();
   async registerService(data: IEmployee) {
     if (data.email) {
       const existingByEmail = await db.orm.public.Employee.where({
@@ -29,7 +31,7 @@ export class AuthEmployeesService {
 
     const password = generatePassword();
     const hashedPassword = await bcrypt.hash(password, 12);
-    console.log(username, password);
+    const eskiz = this.eskizService.getToken();
     const payload = {
       ...data,
       username,
