@@ -10,12 +10,12 @@ const PORT = process.env.PORT ? Number(process.env.PORT) : 3000;
 app.use(cookieParser());
 app.use(
   cors({
-    origin: "http://localhost:5432",
+    origin: "http://localhost:4000",
     credentials: true,
   }),
 );
 app.use(express.json());
-app.use("/api", Routes());
+app.use("/api/v1", Routes());
 app.use((err: IERROR, req: Request, res: Response, next: NextFunction) => {
   if (err.status_code >= 500) {
     res.statusCode = err.status_code;
