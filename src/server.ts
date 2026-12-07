@@ -8,7 +8,6 @@ import { seedSuperAdmin } from "./seeds/employee.seeds.ts";
 import cookieParser from "cookie-parser";
 const app = express();
 const PORT = process.env.PORT ? Number(process.env.PORT) : 3000;
-console.log(PORT);
 app.use(cookieParser());
 app.use(
   cors({
