@@ -5,6 +5,7 @@ import { db } from "../prisma/db.ts";
 export async function seedSuperAdmin() {
   const username = process.env["SUPERADMINLOGIN"];
   const rawPassword = process.env["SUPERADMINPASSWORD"];
+  const rawPhone = process.env["SUPERADMINPHONE"];
 
   if (!username || !rawPassword) {
     throw new Error(
@@ -27,6 +28,7 @@ export async function seedSuperAdmin() {
     fullName: "Super Admin",
     username,
     password: hashedPassword,
+    phone_number: rawPhone as string,
     role: "SUPER_ADMIN",
     position: "Super Admin",
     status: "ACTIVE",

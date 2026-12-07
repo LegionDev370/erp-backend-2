@@ -5,6 +5,7 @@ import { generateUsername } from "../utils/generate.username.ts";
 import { generatePassword } from "../utils/generate.password.ts";
 import { generateTokens } from "../utils/generate.token.ts";
 import { EskizService } from "./eskiz.service.ts";
+import eskizProvierConfig from "../config/eskiz.sms.ts";
 export class AuthEmployeesService {
   private eskizService = new EskizService();
   async registerService(data: IEmployee) {
@@ -31,7 +32,6 @@ export class AuthEmployeesService {
 
     const password = generatePassword();
     const hashedPassword = await bcrypt.hash(password, 12);
-    const eskiz = this.eskizService.getToken();
     const payload = {
       ...data,
       username,
@@ -40,6 +40,13 @@ export class AuthEmployeesService {
 
     try {
       const created = await db.orm.public.Employee.create(payload);
+      if (created.id) {
+        await this.eskizService.sendSms({
+          from: eskizProvierConfig.from,
+          message: eskizProvierConfig.message(username, password),
+          mobile_phone: data.phone_number,
+        });
+      }
       return created.id;
     } catch (error) {
       console.error("Employee create error:", error);
