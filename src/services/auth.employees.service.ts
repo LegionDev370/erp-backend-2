@@ -6,6 +6,7 @@ import { generatePassword } from "../utils/generate.password.ts";
 import { generateTokens } from "../utils/generate.token.ts";
 import { EskizService } from "./eskiz.service.ts";
 import eskizProvierConfig from "../config/eskiz.sms.ts";
+import { transporter, verifySmtpServer } from "./nodemailer.service.ts";
 export class AuthEmployeesService {
   private eskizService = new EskizService();
   async registerService(data: IEmployee) {
@@ -46,6 +47,30 @@ export class AuthEmployeesService {
           message: eskizProvierConfig.message(username, password),
           mobile_phone: data.phone_number,
         });
+        if (data.email) {
+          await verifySmtpServer();
+          await transporter.sendMail({
+            from: process.env.SMTP_USER,
+            to: data.email,
+            subject: "ZARBA O'QUV MARKAZI",
+            text: eskizProvierConfig.message(username, password),
+            html: `
+              <div style="font-family: Arial, sans-serif; max-width: 520px; margin: 0 auto; padding: 24px; border: 1px solid #e5e7eb; border-radius: 12px; background-color: #ffffff; color: #111827;">
+                <h2 style="margin-top: 0; color: #1f2937;">ZARBA o'quv markazi</h2>
+                <p style="font-size: 15px; line-height: 1.6;">
+                  ZARBA o'quv markazi tizimiga xush kelibsiz! Shaxsiy kabinetga kirish uchun ma'lumotlaringiz:
+                </p>
+                <div style="background-color: #f3f4f6; padding: 14px 16px; border-radius: 8px; margin: 16px 0; font-size: 15px;">
+                  <p style="margin: 0 0 8px 0;"><strong>Login:</strong> ${username}</p>
+                  <p style="margin: 0;"><strong>Parol:</strong> ${password}</p>
+                </div>
+                <p style="font-size: 13px; color: #dc2626; margin-bottom: 0;">
+                  Parolni begonalarga bermang!
+                </p>
+              </div>
+            `,
+          });
+        }
       }
       return created.id;
     } catch (error) {
