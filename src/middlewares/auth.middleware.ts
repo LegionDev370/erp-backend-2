@@ -5,7 +5,7 @@ const AuthMiddleware = (req: Request, res: Response, next: NextFunction) => {
     const token = req.cookies.access_token;
     if (!token) {
       res.statusCode = 401;
-      res.json({
+      return res.json({
         status: false,
         data: {
           message: "Token invalid",
