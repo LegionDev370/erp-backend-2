@@ -1,8 +1,30 @@
 import jwt from "jsonwebtoken";
 import { db } from "../prisma/db.ts";
 export class EmployeerService {
-  async getAllService() {
-    return [];
+  async getAllService(query: { page: number; limit: number }) {
+    const { page, limit } = query;
+    const employees = db.orm.public.Employee.where({ deletedAt: null });
+
+    const [users, { total }] = await Promise.all([
+      employees
+        .select(
+          "id",
+          "fullName",
+          "username",
+          "role",
+          "position",
+          "baseSalary",
+          "hireDate",
+          "email",
+        )
+        .orderBy((e) => e.id.asc())
+        .offset((page - 1) * limit)
+        .limit(limit)
+        .all(),
+      employees.aggregate((a) => ({ total: a.count() })),
+    ]);
+
+    return { users, total, page, limit, totalPages: Math.ceil(total / limit) };
   }
 
   async getMeService(token: string) {

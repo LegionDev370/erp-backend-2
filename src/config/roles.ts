@@ -3,3 +3,9 @@ export const allowedCreateEmployeRoles = [
   "COORDINATOR",
   "DIRECTOR",
 ];
+
+export const allowedViewAllEmployeRoles = [
+  "SUPER_ADMIN",
+  "COORDINATOR",
+  "DIRECTOR",
+];

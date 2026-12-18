@@ -16,8 +16,7 @@ const AuthMiddleware = (req: Request, res: Response, next: NextFunction) => {
       token,
       process.env.JWT_ACCESS_SECRET as string,
     );
-    //@ts-ignore
-    req.userRole = payload.role;
+    req.user_role = payload.role;
     next();
   } catch (error) {
     next(error);

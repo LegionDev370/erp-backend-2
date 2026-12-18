@@ -7,7 +7,15 @@ export class EmployeerController {
 
   async getAll(req: Request, res: Response, next: NextFunction) {
     try {
-      const response = await this.employeerService.getAllService();
+      const page = Math.max(1, Math.trunc(Number(req.query.page)) || 1);
+      const limit = Math.min(
+        100,
+        Math.max(1, Math.trunc(Number(req.query.limit)) || 10),
+      );
+      const response = await this.employeerService.getAllService({
+        page,
+        limit,
+      });
       res
         .status(200)
         .json({ status: true, message: "success", data: response });
