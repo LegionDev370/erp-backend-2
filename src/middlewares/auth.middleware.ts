@@ -1,5 +1,5 @@
 import type { Request, Response, NextFunction } from "express";
-import { verifyToken } from "../utils/generate.token";
+import { verifyToken } from "../utils/generate.token.ts";
 const AuthMiddleware = (req: Request, res: Response, next: NextFunction) => {
   try {
     const token = req.cookies.access_token;
@@ -18,8 +18,15 @@ const AuthMiddleware = (req: Request, res: Response, next: NextFunction) => {
     );
     req.user_role = payload.role;
     next();
-  } catch (error) {
-    next(error);
+  } catch {
+    // Token buzilgan yoki muddati tugagan
+    res.statusCode = 401;
+    return res.json({
+      status: false,
+      data: {
+        message: "Token invalid",
+      },
+    });
   }
 };
 
