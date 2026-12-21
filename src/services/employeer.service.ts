@@ -132,7 +132,37 @@ export class EmployeerService {
   }
 
   async deleteService(id: string) {
-    await db.orm.public.Employee.where({ id: +id }).delete();
+    const employeeId = Number(id);
+    // 2147483647 - bazadagi integer ustunining eng katta qiymati
+    if (
+      !Number.isInteger(employeeId) ||
+      employeeId < 1 ||
+      employeeId > 2147483647
+    ) {
+      throw {
+        status: false,
+        status_code: 400,
+        error: {
+          message: "Employee id noto'g'ri",
+        },
+      };
+    }
+
+    const deleted = await db.orm.public.Employee.where({
+      id: employeeId,
+      deletedAt: null,
+    }).update({ deletedAt: new Date() });
+
+    if (!deleted) {
+      throw {
+        status: false,
+        status_code: 404,
+        error: {
+          message: "Employee topilmadi",
+        },
+      };
+    }
+
     return { id };
   }
 }
