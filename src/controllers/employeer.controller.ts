@@ -1,5 +1,9 @@
 import type { NextFunction, Request, Response } from "express";
 import { EmployeerService } from "../services/employeer.service.ts";
+import type {
+  EmployeeRole,
+  EmployeeSalaryType,
+} from "../types/employees.type.ts";
 
 export class EmployeerController {
   private readonly employeerService = new EmployeerService();
@@ -12,9 +16,19 @@ export class EmployeerController {
         100,
         Math.max(1, Math.trunc(Number(req.query.limit)) || 10),
       );
+      const { search, role_type, salary_type } = req.query;
       const response = await this.employeerService.getAllService({
         page,
         limit,
+        search: typeof search === "string" ? search.trim() : undefined,
+        role_type:
+          typeof role_type === "string"
+            ? (role_type as EmployeeRole)
+            : undefined,
+        salary_type:
+          typeof salary_type === "string"
+            ? (salary_type as EmployeeSalaryType)
+            : undefined,
       });
       res
         .status(200)

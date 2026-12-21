@@ -1,9 +1,34 @@
 import jwt from "jsonwebtoken";
+import { or } from "@prisma/orm-postgres/orm-client";
 import { db } from "../prisma/db.ts";
+import type {
+  EmployeeRole,
+  EmployeeSalaryType,
+} from "../types/employees.type.ts";
 export class EmployeerService {
-  async getAllService(query: { page: number; limit: number }) {
-    const { page, limit } = query;
-    const employees = db.orm.public.Employee.where({ deletedAt: null });
+  async getAllService(query: {
+    page: number;
+    limit: number;
+    search?: string | undefined;
+    role_type?: EmployeeRole | undefined;
+    salary_type?: EmployeeSalaryType | undefined;
+  }) {
+    const { page, limit, search, salary_type, role_type } = query;
+    let employees = db.orm.public.Employee.where({ deletedAt: null });
+
+    if (search) {
+      // % va _ LIKE'da maxsus belgi, oddiy matn sifatida qidirilishi uchun escape qilinadi
+      const pattern = `%${search.replace(/[\\%_]/g, "\\$&")}%`;
+      employees = employees.where((e) =>
+        or(
+          e.fullName.ilike(pattern),
+          e.email.ilike(pattern),
+          e.position.ilike(pattern),
+        ),
+      );
+    }
+    if (role_type) employees = employees.where({ role: role_type });
+    if (salary_type) employees = employees.where({ salaryType: salary_type });
 
     const [users, { total }] = await Promise.all([
       employees
