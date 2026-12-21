@@ -132,6 +132,7 @@ export class EmployeerService {
   }
 
   async deleteService(id: string) {
+    await db.orm.public.Employee.where({ id: +id }).delete();
     return { id };
   }
 }
