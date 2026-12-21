@@ -4,11 +4,11 @@ import authStudentController from "../controllers/auth.student.controller.ts";
 const authStudentRouter = Router();
 
 authStudentRouter.post(
-  "/api/auth/students/login",
+  "/auth/students/login",
   authStudentController.login.bind(authStudentController),
 );
 authStudentRouter.post(
-  "/api/auth/students/logout",
+  "/auth/students/logout",
   authStudentController.logout.bind(authStudentController),
 );
 
