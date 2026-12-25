@@ -1,5 +1,5 @@
 import type { Request, Response, NextFunction } from "express";
-import { verifyToken } from "../utils/generate.token";
+import { verifyToken } from "../utils/generate.token.ts";
 const AuthMiddleware = (req: Request, res: Response, next: NextFunction) => {
   try {
     const token = req.cookies.access_token;
