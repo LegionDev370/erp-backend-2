@@ -13,4 +13,4 @@ ENV NODE_ENV=production
 
 EXPOSE 3000
 
-CMD ["sh", "-c", "npm run db:init && npm run db:verify && exec pm2-runtime start dist/server.js -i max"]
+CMD ["sh", "-c", "npm run db:init && npm run db:verify && exec pm2-runtime start dist/server.js -i 1"]
