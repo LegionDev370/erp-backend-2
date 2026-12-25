@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(npx tsc --noEmit)",
+      "Bash(npm run build)",
+      "Bash(npm run contract:emit)",
+      "Bash(npm run db:verify)",
+      "PowerShell(npx tsc --noEmit)",
+      "PowerShell(npm run build)",
+      "PowerShell(npm run contract:emit)",
+      "PowerShell(npm run db:verify)"
+    ],
+    "ask": [
+      "Bash(npm run db:update *)",
+      "Bash(npx prisma db update *)",
+      "Bash(docker compose run *db update*)",
+      "Bash(docker compose down *)",
+      "Bash(docker volume *)",
+      "Bash(curl *auth/employees/register*)",
+      "PowerShell(npm run db:update *)",
+      "PowerShell(npx prisma db update *)",
+      "PowerShell(docker compose run *db update*)",
+      "PowerShell(docker compose down *)",
+      "PowerShell(docker volume *)",
+      "PowerShell(curl *auth/employees/register*)",
+      "PowerShell(Invoke-RestMethod *auth/employees/register*)",
+      "PowerShell(Invoke-WebRequest *auth/employees/register*)"
+    ],
+    "deny": [
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(!.env.example)",
+      "Edit(/src/prisma/contract.json)",
+      "Edit(/src/prisma/contract.d.ts)",
+      "Edit(/migrations/**)"
+    ]
+  }
+}
